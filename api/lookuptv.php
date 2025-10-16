@@ -1,6 +1,7 @@
 <?php
 include ('APIkey.php');
 include(__DIR__ . '/../includes/functions.php');
+include(__DIR__ . '/../includes/http.php');
 global $db; 
 
 $apie_key = getApiKey();
@@ -17,10 +18,11 @@ if (isset($_GET['id'])) {
     error_log("Fetching data from URL: $url");
 
     // Use file_get_contents to fetch the response
-    $response = file_get_contents($url);
+    $result = fetch_with_cache($url, 300);
+    $response = $result['body'];
 
     // Check if the request was successful
-    if ($response !== false) {
+    if ($response !== null) {
         // Debug: Show the raw response
         error_log("Raw API response: " . $response);
 
@@ -29,6 +31,11 @@ if (isset($_GET['id'])) {
 
         if (json_last_error() === JSON_ERROR_NONE) {
             if (isset($data['tvevent']) && !empty($data['tvevent'])) {
+                foreach ($data['tvevent'] as &$event) {
+                    $event['strThumb'] = normalize_image_url($event['strThumb'] ?? '') ?? '/img/logo.png';
+                    $event['strPoster'] = normalize_image_url($event['strPoster'] ?? '') ?? $event['strThumb'];
+                }
+                unset($event);
                 // Return the valid response in JSON format
                 header('Content-Type: application/json');
                 echo json_encode($data);
@@ -36,7 +43,8 @@ if (isset($_GET['id'])) {
                 // No `tvevent` data found in the response
                 $error = array(
                     'status' => 'error',
-                    'message' => 'No tvevent data available for the provided ID.'
+                    'message' => 'No tvevent data available for the provided ID.',
+                    'fallback_thumbnail' => '/img/logo.png'
                 );
                 header('Content-Type: application/json');
                 echo json_encode($error);
@@ -45,7 +53,8 @@ if (isset($_GET['id'])) {
             // Handle cases where the JSON response is invalid
             $error = array(
                 'status' => 'error',
-                'message' => 'Invalid JSON data received from the API.'
+                'message' => 'Invalid JSON data received from the API.',
+                'fallback_thumbnail' => '/img/logo.png'
             );
             header('Content-Type: application/json');
             echo json_encode($error);
@@ -54,7 +63,8 @@ if (isset($_GET['id'])) {
         // Failed to fetch the data, output error message
         $error = array(
             'status' => 'error',
-            'message' => 'Failed to fetch data from the URL.'
+            'message' => 'Failed to fetch data from the URL.',
+            'fallback_thumbnail' => '/img/logo.png'
         );
         header('Content-Type: application/json');
         echo json_encode($error);

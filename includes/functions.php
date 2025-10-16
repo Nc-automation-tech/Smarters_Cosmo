@@ -15,16 +15,8 @@ if (@$config_ini['debug'] == 1 ){
 }
 
 $status = session_status();
-if($status == PHP_SESSION_NONE){
-	session_start();
-}else
-if($status == PHP_SESSION_DISABLED){
-	//Sessions are not available
-}else
-if($status == PHP_SESSION_ACTIVE){
-	//Destroy current and start new one
-	session_destroy();
-	session_start();
+if ($status === PHP_SESSION_NONE) {
+        session_start();
 }
 
 
@@ -53,13 +45,17 @@ function createTables($tables, $dbLoc) {
 		die("Error connecting to the database");
 	}
 
-	foreach ($tables as $tableName => $columns) {
-		$sql = "CREATE TABLE IF NOT EXISTS $tableName (";
-		foreach ($columns as $columnName => $columnType) {
-			$sql .= "$columnName $columnType, ";
-		}
-		$sql = rtrim($sql, ', ');
-		$sql .= ");";
+        foreach ($tables as $tableName => $columns) {
+                $sql = "CREATE TABLE IF NOT EXISTS $tableName (";
+                foreach ($columns as $columnName => $columnType) {
+                        if (stripos($columnType, 'UNIQUE(') === 0 || stripos($columnName, 'constraint_') === 0) {
+                                $sql .= "$columnType, ";
+                                continue;
+                        }
+                        $sql .= "$columnName $columnType, ";
+                }
+                $sql = rtrim($sql, ', ');
+                $sql .= ");";
 		if ($db->exec($sql)) {
 		} else {
 			echo "Error creating table: " . $db->lastErrorMsg();
@@ -70,15 +66,23 @@ function createTables($tables, $dbLoc) {
 
 
 $tables = [
-	"user" => [
-		"id" => "INTEGER PRIMARY KEY",
-		"username" => "TEXT NOT NULL",
-		"password" => "TEXT NOT NULL",
-	],
-	"dns" => [
-		"id" => "INTEGER PRIMARY KEY",
-		"title" => "TEXT",
-		"url" => "TEXT",
+        "user" => [
+                "id" => "INTEGER PRIMARY KEY",
+                "username" => "TEXT NOT NULL",
+                "password" => "TEXT NOT NULL",
+        ],
+        "favorites" => [
+                "id" => "INTEGER PRIMARY KEY",
+                "device_id" => "TEXT NOT NULL",
+                "content_id" => "TEXT NOT NULL",
+                "content_type" => "TEXT DEFAULT 'vod'",
+                "metadata" => "TEXT",
+                "created_at" => "TEXT DEFAULT CURRENT_TIMESTAMP",
+        ],
+        "dns" => [
+                "id" => "INTEGER PRIMARY KEY",
+                "title" => "TEXT",
+                "url" => "TEXT",
 	],
 	"note" => [
 		"id" => "INTEGER PRIMARY KEY",
@@ -131,12 +135,29 @@ $tables = [
     	"key" => "TEXT",
     	
 	],
-	"read" => [
-		"id" => "INTEGER PRIMARY KEY",
-		"devices_id" => "TEXT",
+        "read" => [
+                "id" => "INTEGER PRIMARY KEY",
+                "devices_id" => "TEXT",
         "announcement_id" => "TEXT",
-		"status" => "TEXT",
-	],
+                "status" => "TEXT",
+        ],
+        "series" => [
+                "id" => "INTEGER PRIMARY KEY",
+                "slug" => "TEXT UNIQUE NOT NULL",
+                "title" => "TEXT NOT NULL",
+                "description" => "TEXT",
+                "default_order" => "TEXT DEFAULT 'asc'",
+        ],
+        "episodes" => [
+                "id" => "INTEGER PRIMARY KEY",
+                "series_slug" => "TEXT NOT NULL",
+                "episode_id" => "TEXT NOT NULL",
+                "title" => "TEXT NOT NULL",
+                "stream_url" => "TEXT NOT NULL",
+                "position" => "INTEGER DEFAULT 0",
+                "thumbnail_url" => "TEXT",
+                "constraint_unique_episode" => "UNIQUE(series_slug, episode_id)"
+        ],
 ];
 
 createTables($tables, $dbPath);
@@ -235,18 +256,15 @@ class SQLiteWrapper {
 	}
 
 
-	public function insertIfEmpty($tableName, $data) {
-		$isEmpty = $this->isEmptyTable($tableName);
+        public function insertIfEmpty($tableName, $data) {
+                $isEmpty = $this->isEmptyTable($tableName);
 
-		if ($isEmpty) {
-			$columns = implode(', ', array_keys($data));
-			$values = "'" . implode("', '", $data) . "'";
-			$query = "INSERT INTO $tableName ($columns) VALUES ($values)";
-			return $this->db->exec($query);
-		} else {
-			return false;
-		}
-	}
+                if ($isEmpty) {
+                        return $this->insert($tableName, $data);
+                } else {
+                        return false;
+                }
+        }
 
 	private function isEmptyTable($tableName) {
 		$result = $this->db->query("SELECT COUNT(*) as count FROM $tableName");

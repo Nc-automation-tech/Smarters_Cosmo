@@ -6,13 +6,19 @@ $page = 'user.php';
 $res = $db->select($table_name, '*', '', '');
 
 if(isset($_POST['submit'])){
-	unset($_POST['submit']);
-	$updateData = $_POST;
-	$db->update($table_name, $updateData, 'id = :id',[':id' => 1]);
-	session_regenerate_id();
-	$_SESSION['loggedin'] = true;
-	$_SESSION['name'] = $_POST['username'];
-	echo "<script>window.location.href='".$page."?status=1'</script>";
+        $username = sanitize($_POST['username'] ?? '');
+        $password = $_POST['password'] ?? '';
+
+        $updateData = ['username' => $username];
+        if (!empty($password)) {
+                $updateData['password'] = password_hash($password, PASSWORD_DEFAULT);
+        }
+
+        $db->update($table_name, $updateData, 'id = :id',[":id" => 1]);
+        session_regenerate_id();
+        $_SESSION['loggedin'] = true;
+        $_SESSION['name'] = $username;
+        echo "<script>window.location.href='".$page."?status=1'</script>";
 }
 
 ?>
@@ -37,7 +43,7 @@ if(isset($_POST['submit'])){
 								<div class="form-group form-float form-group-lg">
                                     <div class="form-line">
                                         <label class="form-label">Nome de usuário</label>
-										<input type="text" class="form-control" name="username" value="<?=$res[0]['username'] ?>">
+                                                                                <input type="text" class="form-control" name="username" value="<?=htmlspecialchars($res[0]['username'], ENT_QUOTES, 'UTF-8') ?>">
 									</div>
 								</div>
 							</div>
@@ -46,7 +52,8 @@ if(isset($_POST['submit'])){
 								<div class="form-group form-float form-group-lg">
                                     <div class="form-line">
                                         <label class="form-label">Senha</label>
-										<input type="text" class="form-control" name="password" value="<?=$res[0]['password'] ?>">
+                                                                                <input type="password" class="form-control" name="password" placeholder="Informe uma nova senha para atualizar">
+                                                                                <small class="form-text text-muted">Deixe em branco para manter a senha atual.</small>
 									</div>
 								</div>
 							</div>

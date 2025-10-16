@@ -10,17 +10,27 @@ if (!empty($loggedinuser) && isset($_SESSION['name']) && $_SESSION['name'] === $
     exit;
 }
 
-$data = ['id' => '1','username' => 'admin','password' => 'admin',];
+$defaultPassword = password_hash('admin', PASSWORD_DEFAULT);
+$data = ['id' => '1','username' => 'admin','password' => $defaultPassword,];
 $db->insertIfEmpty($table_name, $data);
 
 $error_message = "";
 if (isset($_POST["login"])){
-    $username = $_POST["username"];
+    $username = trim($_POST["username"] ?? '');
     $userData = $db->select($table_name, '*', 'username = :username', '', [':username' => $username]);
     if ($userData) {
         $storedPassword = $userData[0]['password'];
-        $enteredPassword = $_POST["password"];
-        if ($enteredPassword == $storedPassword) {
+        $enteredPassword = $_POST["password"] ?? '';
+        $isValid = password_verify($enteredPassword, $storedPassword);
+
+        if (!$isValid && password_get_info($storedPassword)['algo'] === 0 && hash_equals($storedPassword, $enteredPassword)) {
+            $newHash = password_hash($enteredPassword, PASSWORD_DEFAULT);
+            $db->update($table_name, ['password' => $newHash], 'id = :id', [':id' => $userData[0]['id']]);
+            $storedPassword = $newHash;
+            $isValid = true;
+        }
+
+        if ($isValid) {
             session_regenerate_id();
             $_SESSION['loggedin'] = TRUE;
             $_SESSION['name'] = $_POST['username'];
