@@ -1,4 +1,5 @@
 <?php
+include(__DIR__ . '/../includes/http.php');
 // Database connection
 $db = new SQLite3('./.db.db');
 $res = $db->query('SELECT * FROM leaguestable'); 
@@ -10,7 +11,12 @@ while ($row = $res->fetchArray(SQLITE3_ASSOC)) {
 
 // Function to fetch and process content from URL
 function fetch_and_process_content($url) {
-    $content = file_get_contents($url);
+    $result = fetch_with_cache($url, 900);
+    $content = $result['body'];
+
+    if ($content === null) {
+        return null;
+    }
 
     // Replace specific text in the content
     $text_replacements = array(
@@ -90,6 +96,11 @@ echo "<!DOCTYPE html>
 foreach ($leagues as $league_name => $league_id) {
     $url = "https://www.thesportsdb.com/league/" . $league_id;
     $dom = fetch_and_process_content($url);
+
+    if ($dom === null) {
+        echo "<p>Não foi possível carregar os dados para $league_name no momento.</p>";
+        continue;
+    }
 
     echo "<h1>$league_name Fixtures and Results</h1>";
 

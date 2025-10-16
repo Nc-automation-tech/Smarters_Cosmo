@@ -217,6 +217,7 @@
 <?php
     include ('APIkey.php');
     include(__DIR__ . '/../includes/functions.php');
+    include(__DIR__ . '/../includes/http.php');
     global $db; 
     $mes = $db->select('leagueshift', '*', 'id = :id', '', [':id' => 1]);
     $res = $db->select('leaguesx', '*', '', '');
@@ -233,8 +234,12 @@
     
     
     function fetchEvents($apiUrl) {
-        $json = file_get_contents($apiUrl);
-        $data = json_decode($json, true);
+        $result = fetch_with_cache($apiUrl, 600);
+        if ($result['body'] === null) {
+            return [];
+        }
+
+        $data = json_decode($result['body'], true);
 
         if ($data && isset($data['events'])) {
             return $data['events'];
@@ -247,12 +252,12 @@
             $eventName = $event['strEvent'];
             $eventDate = date("l, F j, Y", strtotime($event['dateEvent']));
             $eventTime = $event['strTime'];
-            
+
            $eventTimePlus = date("g:i A", strtotime($eventTime. ' ' . $finaltime.' minutes'));
             $homeTeam = $event['strHomeTeam'];
             $awayTeam = $event['strAwayTeam'];
-            $homeTeamLogo = $event['strHomeTeamBadge'];
-            $awayTeamLogo = $event['strAwayTeamBadge'];
+            $homeTeamLogo = normalize_image_url($event['strHomeTeamBadge'] ?? '') ?? '/img/logo.png';
+            $awayTeamLogo = normalize_image_url($event['strAwayTeamBadge'] ?? '') ?? '/img/logo.png';
             $eventcity = $event['strCity'];
             $eventstadian = $event['strVenue'];
             $strLeague = $event['strLeague'];
@@ -272,7 +277,8 @@
             // Fetch channels showing this event
             $eventId = $event['idEvent'];
             $channelUrl = "https://www.thesportsdb.com/api/v1/json/$mapikey/lookuptv.php?id=$eventId";
-            $channelData = json_decode(file_get_contents($channelUrl), true);
+            $channelResult = fetch_with_cache($channelUrl, 600);
+            $channelData = $channelResult['body'] !== null ? json_decode($channelResult['body'], true) : null;
 
             echo "<div class='channel-info'>";
             if (isset($channelData['tvevent']) && count($channelData['tvevent']) > 0) {

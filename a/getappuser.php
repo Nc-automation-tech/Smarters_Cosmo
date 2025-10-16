@@ -46,7 +46,17 @@ function loadIbo(){
 
 function lang(){
     $language_json = file_get_contents('./language.json');
-    return $language_json;
+    if ($language_json === false) {
+        return json_encode([]);
+    }
+
+    $decoded = json_decode($language_json, true);
+
+    if (!is_array($decoded)) {
+        return json_encode([]);
+    }
+
+    return json_encode($decoded, JSON_UNESCAPED_UNICODE);
 }
 
 function note(){
@@ -108,11 +118,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $userData = $result['urls'];
     
     if($userData !== "[]"){
-        $output_json = '{"android_version_code":"'.$ibo_data['android_version_code'].'","apk_url":"'.escapeUrl($ibo_data['app_url']).'","device_key":"136115","expire_date":"'.$result['expire_date'].'","is_google_paid":true,"is_trial":0,"notification":'.note().',"urls":'.$userData.',"mac_registered":true,"themes":'.themes().',"trial_days":360,"plan_id":"03370629","mac_address":"'.$mac_address.'","pin":"0000","price":"0","app_version":"'.$ibo_data['android_version_code'].'","languages":[' . lang() . '],"apk_link":"'.escapeUrl($ibo_data['apk_url']).'"}'; 
-        
+        $output_json = '{"android_version_code":"'.$ibo_data['android_version_code'].'","apk_url":"'.escapeUrl($ibo_data['app_url']).'","device_key":"136115","expire_date":"'.$result['expire_date'].'","is_google_paid":true,"is_trial":0,"notification":'.note().',"urls":'.$userData.',"mac_registered":true,"themes":'.themes().',"trial_days":360,"plan_id":"03370629","mac_address":"'.$mac_address.'","pin":"0000","price":"0","app_version":"'.$ibo_data['android_version_code'].'","languages":' . lang() . ',"apk_link":"'.escapeUrl($ibo_data['apk_url']).'"}';
+
         $output_json = '{"data":"'.getEncodedString($output_json).'"}';
     }else{
-        $output_json = '{"android_version_code":"'.$ibo_data['android_version_code'].'","apk_url":"'.escapeUrl($ibo_data['app_url']).'","device_key":"136115","expire_date":"2030-01-01","is_google_paid":false,"is_trial":1,"notification":'.note().',"urls":[],"mac_registered":false,"themes":'.themes().',"trial_days":7,"plan_id":"","mac_address":"'.$mac_address.'","pin":"0000","price":"0","app_version":"'.$ibo_data['android_version_code'].'","languages":[' . lang() . '],"apk_link":"'.escapeUrl($ibo_data['apk_url']).'"}'; 
+        $output_json = '{"android_version_code":"'.$ibo_data['android_version_code'].'","apk_url":"'.escapeUrl($ibo_data['app_url']).'","device_key":"136115","expire_date":"2030-01-01","is_google_paid":false,"is_trial":1,"notification":'.note().',"urls":[],"mac_registered":false,"themes":'.themes().',"trial_days":7,"plan_id":"","mac_address":"'.$mac_address.'","pin":"0000","price":"0","app_version":"'.$ibo_data['android_version_code'].'","languages":' . lang() . ',"apk_link":"'.escapeUrl($ibo_data['apk_url']).'"}';
         
         $output_json = '{"data":"'.getEncodedString($output_json).'"}';
     }

@@ -1,7 +1,16 @@
 <?php
+include(__DIR__ . '/../includes/http.php');
+
 $target_url = "https://www.thesportsdb.com/browse_tv";
 
-$content = file_get_contents($target_url);
+$result = fetch_with_cache($target_url, 900);
+$content = $result['body'];
+
+if ($content === null) {
+    http_response_code(502);
+    echo '<div style="color:white;font-family:Arial;text-align:center">Não foi possível atualizar a grade de TV no momento. Tente novamente mais tarde.</div>';
+    exit;
+}
 
 $text_replacements = array(
     "../" => "https://www.thesportsdb.com/",

@@ -12,7 +12,7 @@ if (session_status() === PHP_SESSION_NONE) {
 $log_check = $db->select('user', '*', 'id = :id', '', [':id' => 1]);
 $loggedinuser = !empty($log_check) ? $log_check[0]['username'] : null;
 
-if (!isset($_SESSION['name']) == $loggedinuser) {
+if (empty($_SESSION['name']) || $_SESSION['name'] !== $loggedinuser) {
     header("location:"."index.php");
     exit();
 }
@@ -218,17 +218,19 @@ function sanitize($data) {
             <a href="nomeapk.php" class="nav-button">
                 <i class="fa fa-comment"></i> Mensagem [Mobile]
             </a>
-               <a href="welcome.php" class="nav-button">
+            <a href="welcome.php" class="nav-button">
                 <i class="fa fa-comment"></i> Mensagem [Box's]
             </a>
-             </a>
-               <a href="note.php" class="nav-button">
+            <a href="note.php" class="nav-button">
                 <i class="fa fa-comment"></i> Mensagem Login
             </a>
             <a href="mRTXBGVideo.php" class="nav-button">
                 <i class="fa fa-file-movie-o"></i> Intro
             </a>
-            
+            <a href="episodes.php" class="nav-button">
+                <i class="fa fa-film"></i> Séries & Episódios
+            </a>
+
             <a href="user.php" class="nav-button">
                 <i class="fa fa-user"></i> Perfil
             </a>

@@ -1,9 +1,15 @@
 <?php
+include(__DIR__ . '/../includes/http.php');
 $league_id = $_GET['id'];
 $league_name = $_GET['name'];
 // Function to fetch and process content from URL
 function fetch_and_process_content($url) {
-    $content = file_get_contents($url);
+    $result = fetch_with_cache($url, 900);
+    $content = $result['body'];
+
+    if ($content === null) {
+        return null;
+    }
 
     // Replace specific text in the content
     $text_replacements = array(
@@ -84,6 +90,10 @@ echo "<!DOCTYPE html>
     $url = "https://www.thesportsdb.com/league/" . $league_id;
     $dom = fetch_and_process_content($url);
 
+    if ($dom === null) {
+        echo "<p>Não foi possível carregar os dados para $league_name no momento.</p>";
+    } else {
+
     echo "<h1>$league_name Fixtures and Results</h1>";
 
     $table = $dom->getElementsByTagName('table')->item(0);
@@ -91,6 +101,7 @@ echo "<!DOCTYPE html>
         echo $dom->saveHTML($table);
     } else {
         echo "<p>$league_name table not found.</p>";
+    }
     }
 
 echo "  </div>
