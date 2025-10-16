@@ -18,15 +18,73 @@ function sanitize_slug(?string $value): string
     return preg_replace('/[^a-z0-9_-]/', '-', $value);
 }
 
+function decode_cast(?string $rawCast): array
+{
+    if ($rawCast === null || trim($rawCast) === '') {
+        return [];
+    }
+
+    $decoded = json_decode($rawCast, true);
+    if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
+        $cast = $decoded;
+    } else {
+        $cast = explode(',', $rawCast);
+    }
+
+    $normalized = array_filter(array_map(function ($member) {
+        if (is_array($member)) {
+            $member = $member['name'] ?? ($member['person'] ?? '');
+        }
+        return trim((string) $member);
+    }, $cast), function ($value) {
+        return $value !== '';
+    });
+
+    return array_values($normalized);
+}
+
 function normalize_episode(array $episode): array
 {
+    $posterUrl = $episode['poster_url'] ?? '';
+    $thumbnailUrl = $episode['thumbnail_url'] ?? '';
+
+    if ($posterUrl === '') {
+        $posterUrl = $thumbnailUrl ?: '/img/logo.png';
+    }
+
+    if ($thumbnailUrl === '') {
+        $thumbnailUrl = $posterUrl ?: '/img/logo.png';
+    }
+
     return [
         'episode_id' => $episode['episode_id'],
         'title' => $episode['title'],
         'stream_url' => $episode['stream_url'],
         'position' => (int) $episode['position'],
-        'thumbnail_url' => $episode['thumbnail_url'] ?: '/img/logo.png',
+        'thumbnail_url' => $thumbnailUrl,
+        'poster_url' => $posterUrl,
+        'cast' => decode_cast($episode['cast'] ?? null),
     ];
+}
+
+function determine_next_episode(array $episodes, ?string $currentEpisodeId): ?array
+{
+    if (empty($episodes)) {
+        return null;
+    }
+
+    $currentEpisodeId = trim((string) ($currentEpisodeId ?? ''));
+    if ($currentEpisodeId === '') {
+        return $episodes[0];
+    }
+
+    foreach ($episodes as $index => $episode) {
+        if ($episode['episode_id'] === $currentEpisodeId) {
+            return $episodes[$index + 1] ?? $episodes[0];
+        }
+    }
+
+    return $episodes[0];
 }
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
@@ -50,7 +108,6 @@ if ($method === 'GET') {
         $normalized = array_reverse($normalized);
     }
 
-    $action = $_GET['action'] ?? 'list';
     $response = [
         'result' => 'success',
         'series' => [
@@ -62,18 +119,8 @@ if ($method === 'GET') {
         'episodes' => $normalized,
     ];
 
-    if ($action === 'next') {
-        $currentId = $_GET['current_episode_id'] ?? '';
-        $nextEpisode = null;
-        foreach ($normalized as $index => $episode) {
-            if ($episode['episode_id'] === $currentId) {
-                $nextEpisode = $normalized[$index + 1] ?? null;
-                break;
-            }
-        }
-        if ($nextEpisode === null && !empty($normalized)) {
-            $nextEpisode = $normalized[0];
-        }
+    $nextEpisode = determine_next_episode($normalized, $_GET['current_episode_id'] ?? null);
+    if ($nextEpisode !== null) {
         $response['next_episode'] = $nextEpisode;
     }
 
@@ -136,6 +183,26 @@ switch ($action) {
         $streamUrl = trim($input['stream_url'] ?? '');
         $position = isset($input['position']) ? (int) $input['position'] : 0;
         $thumbnail = trim($input['thumbnail_url'] ?? '');
+        $posterUrl = trim($input['poster_url'] ?? '');
+        $castInput = $input['cast'] ?? [];
+
+        if (is_string($castInput)) {
+            $castInput = array_filter(array_map('trim', explode(',', $castInput)), function ($value) {
+                return $value !== '';
+            });
+        }
+
+        if (!is_array($castInput)) {
+            respond(['result' => 'error', 'message' => 'cast must be an array or comma separated string'], 400);
+        }
+
+        $castPayload = null;
+        if (!empty($castInput)) {
+            $castPayload = json_encode(array_values($castInput), JSON_UNESCAPED_UNICODE);
+            if ($castPayload === false) {
+                respond(['result' => 'error', 'message' => 'Unable to encode cast information'], 500);
+            }
+        }
 
         if ($seriesSlug === '' || $episodeId === '' || $title === '' || $streamUrl === '') {
             respond(['result' => 'error', 'message' => 'series_slug, episode_id, title and stream_url are required'], 400);
@@ -153,6 +220,8 @@ switch ($action) {
             'stream_url' => $streamUrl,
             'position' => $position,
             'thumbnail_url' => $thumbnail,
+            'poster_url' => $posterUrl,
+            'cast' => $castPayload,
         ];
 
         if ($existing) {
