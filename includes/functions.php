@@ -156,11 +156,23 @@ $tables = [
                 "stream_url" => "TEXT NOT NULL",
                 "position" => "INTEGER DEFAULT 0",
                 "thumbnail_url" => "TEXT",
+                "poster_url" => "TEXT",
+                "cast" => "TEXT",
                 "constraint_unique_episode" => "UNIQUE(series_slug, episode_id)"
+        ],
+        "preferences" => [
+                "id" => "INTEGER PRIMARY KEY",
+                "device_id" => "TEXT NOT NULL",
+                "key" => "TEXT NOT NULL",
+                "value" => "TEXT",
+                "updated_at" => "TEXT DEFAULT CURRENT_TIMESTAMP",
+                "constraint_preferences_device_key" => "UNIQUE(device_id, key)"
         ],
 ];
 
 createTables($tables, $dbPath);
+
+ensureEpisodeEnhancements($dbPath);
 
 class SQLiteWrapper {
 	private $db;
@@ -279,6 +291,43 @@ class SQLiteWrapper {
 	public function close() {
 		$this->db->close();
 	}
+}
+
+function ensureEpisodeEnhancements($dbLoc)
+{
+        try {
+                $db = new SQLite3($dbLoc);
+        } catch (Exception $e) {
+                $db = new SQLite3('.db.db');
+        }
+
+        if (!$db) {
+                return;
+        }
+
+        $columnsToEnsure = [
+                'poster_url' => 'TEXT',
+                'cast' => 'TEXT',
+        ];
+
+        foreach ($columnsToEnsure as $column => $definition) {
+                $exists = false;
+                $result = $db->query('PRAGMA table_info(episodes)');
+                if ($result) {
+                        while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
+                                if (strcasecmp($row['name'], $column) === 0) {
+                                        $exists = true;
+                                        break;
+                                }
+                        }
+                }
+
+                if (!$exists) {
+                        $db->exec("ALTER TABLE episodes ADD COLUMN $column $definition");
+                }
+        }
+
+        $db->close();
 }
 
 

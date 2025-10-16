@@ -2,17 +2,93 @@
 include ('APIkey.php');
 include(__DIR__ . '/../includes/functions.php');
 include(__DIR__ . '/../includes/http.php');
-global $db; 
+global $db;
+
+const THESPORTSDB_LANGUAGE_SUFFIX = [
+    'ar' => 'AR',
+    'de' => 'DE',
+    'en' => 'EN',
+    'es' => 'ES',
+    'fr' => 'FR',
+    'it' => 'IT',
+    'pt' => 'PT',
+    'ru' => 'RU',
+    'ja' => 'JP',
+    'zh' => 'CN',
+    'nl' => 'NL',
+    'no' => 'NO',
+    'sv' => 'SE',
+    'se' => 'SE',
+    'pl' => 'PL',
+    'ro' => 'RO',
+    'tr' => 'TR',
+    'cs' => 'CZ',
+    'hu' => 'HU',
+];
+
+function sanitize_language(?string $language): string
+{
+    $language = strtolower(trim($language ?? ''));
+    if ($language === '') {
+        return '';
+    }
+
+    $language = preg_replace('/[^a-z-]/', '', $language);
+    return substr($language, 0, 5);
+}
+
+function map_language_suffix(string $language): ?string
+{
+    $primary = explode('-', $language)[0];
+    return THESPORTSDB_LANGUAGE_SUFFIX[$primary] ?? null;
+}
+
+function localize_tvevent(array $event, string $language): array
+{
+    $suffix = map_language_suffix($language);
+    if ($suffix === null) {
+        $event['strLanguage'] = $language;
+        return $event;
+    }
+
+    $fieldsToOverride = [
+        'strEvent',
+        'strEventAlternate',
+        'strLeague',
+        'strSeason',
+        'strFilename',
+        'strVenue',
+        'strCountry',
+        'strDescription',
+        'strDescriptionShort',
+    ];
+
+    foreach ($fieldsToOverride as $field) {
+        $localizedKey = $field . $suffix;
+        if (!empty($event[$localizedKey])) {
+            $event[$field] = $event[$localizedKey];
+        }
+    }
+
+    $event['strLanguage'] = $language;
+
+    return $event;
+}
 
 $apie_key = getApiKey();
+$language = isset($_GET['lang']) ? sanitize_language($_GET['lang']) : '';
+
 if (isset($_GET['id'])) {
     // Sanitize the 'id' parameter
     $id = htmlspecialchars($_GET['id']);
-    
-    
-    
+
+
+
     // Build the API URL
     $url = "https://www.thesportsdb.com/api/v1/json/$apie_key/lookuptv.php?id=$id";
+    if ($language !== '') {
+        $url .= '&l=' . urlencode($language);
+    }
 
     // Debug: Show the URL for troubleshooting
     error_log("Fetching data from URL: $url");
@@ -32,6 +108,9 @@ if (isset($_GET['id'])) {
         if (json_last_error() === JSON_ERROR_NONE) {
             if (isset($data['tvevent']) && !empty($data['tvevent'])) {
                 foreach ($data['tvevent'] as &$event) {
+                    if ($language !== '') {
+                        $event = localize_tvevent($event, $language);
+                    }
                     $event['strThumb'] = normalize_image_url($event['strThumb'] ?? '') ?? '/img/logo.png';
                     $event['strPoster'] = normalize_image_url($event['strPoster'] ?? '') ?? $event['strThumb'];
                 }
