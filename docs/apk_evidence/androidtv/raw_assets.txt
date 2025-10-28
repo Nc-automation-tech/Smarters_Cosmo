@@ -1,0 +1,6 @@
+res/raw/lb_voice_failure.ogg
+res/raw/lb_voice_no_input.ogg
+res/raw/lb_voice_open.ogg
+res/raw/lb_voice_success.ogg
+res/raw/splash.mp4
+

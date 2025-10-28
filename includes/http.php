@@ -67,3 +67,68 @@ function normalize_image_url(?string $url): ?string
 
     return null;
 }
+
+function http_build_absolute_url(string $baseUrl, string $location): ?string
+{
+    if ($location === '') {
+        return $baseUrl;
+    }
+
+    if (preg_match('/^https?:\/\//i', $location)) {
+        return $location;
+    }
+
+    $baseParts = parse_url($baseUrl);
+    if ($baseParts === false || empty($baseParts['scheme']) || empty($baseParts['host'])) {
+        return null;
+    }
+
+    $fragment = '';
+    if (($hashPos = strpos($location, '#')) !== false) {
+        $fragment = substr($location, $hashPos);
+        $location = substr($location, 0, $hashPos);
+    }
+
+    $query = '';
+    if (($queryPos = strpos($location, '?')) !== false) {
+        $query = substr($location, $queryPos);
+        $location = substr($location, 0, $queryPos);
+    }
+
+    if ($location === '' || $location[0] !== '/') {
+        $basePath = $baseParts['path'] ?? '/';
+        $baseDir = preg_replace('#/[^/]*$#', '/', $basePath);
+        $location = $baseDir . $location;
+    }
+
+    $segments = [];
+    foreach (explode('/', $location) as $segment) {
+        if ($segment === '' || $segment === '.') {
+            continue;
+        }
+
+        if ($segment === '..') {
+            array_pop($segments);
+            continue;
+        }
+
+        $segments[] = $segment;
+    }
+
+    $normalizedPath = '/' . implode('/', $segments);
+    if ($normalizedPath === '/') {
+        $normalizedPath = '/';
+    }
+
+    $port = isset($baseParts['port']) ? ':' . $baseParts['port'] : '';
+
+    return sprintf(
+        '%s://%s%s%s%s%s',
+        $baseParts['scheme'],
+        $baseParts['host'],
+        $port,
+        $normalizedPath,
+        $query,
+        $fragment
+    );
+}

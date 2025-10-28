@@ -1,0 +1,16 @@
+GetTvProSmarters
+GetTvProSmarters{__typename=
+ALcom/amazonaws/amplify/generated/graphql/GetTvProSmartersQuery$1;
+GLcom/amazonaws/amplify/generated/graphql/GetTvProSmartersQuery$Builder;
+FLcom/amazonaws/amplify/generated/graphql/GetTvProSmartersQuery$Data$1;
+MLcom/amazonaws/amplify/generated/graphql/GetTvProSmartersQuery$Data$Mapper$1;
+KLcom/amazonaws/amplify/generated/graphql/GetTvProSmartersQuery$Data$Mapper;
+DLcom/amazonaws/amplify/generated/graphql/GetTvProSmartersQuery$Data;
+RLcom/amazonaws/amplify/generated/graphql/GetTvProSmartersQuery$GetTvProSmarters$1;
+WLcom/amazonaws/amplify/generated/graphql/GetTvProSmartersQuery$GetTvProSmarters$Mapper;
+Default FirebaseApp failed to initialize because no default options were found. This usually means that com.google.gms:google-services was not applied to your gradle project.
+A required meta-data tag in your app's AndroidManifest.xml does not exist.  You must have the following declaration within the <application> element:     <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version" />
+Failed to execute http call
+,Failed to execute http call for operation %s
+$]: Failed to execute http call for [
+
