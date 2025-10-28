@@ -1,0 +1,17 @@
+[26-Feb-2025 18:59:39 Asia/Singapore] PHP Parse error:  syntax error, unexpected '{' in /home/techexpo/demo.rtxrebrands.com/RTXSmarters19/index.php on line 12
+[26-Feb-2025 18:59:41 Asia/Singapore] PHP Parse error:  syntax error, unexpected '{' in /home/techexpo/demo.rtxrebrands.com/RTXSmarters19/index.php on line 12
+[27-Feb-2025 10:42:09 Asia/Singapore] PHP Warning:  session_regenerate_id(): Cannot regenerate session id - headers already sent in /home/techexpo/demo.rtxrebrands.com/RTXSmartersMT/user.php on line 12
+[27-Feb-2025 11:05:29 Asia/Singapore] PHP Warning:  session_regenerate_id(): Cannot regenerate session id - headers already sent in /home/techexpo/demo.rtxrebrands.com/RTXSmartersMT/user.php on line 12
+[09-Mar-2025 21:28:40 UTC] PHP Fatal error:  Cannot redeclare sanitize() (previously declared in /home/iptvrebr/public_html/paneldemos/smartersprov2/includes/header.php:34) in /home/iptvrebr/public_html/paneldemos/smartersprov2/includes/header.php on line 418
+[14-Mar-2025 22:31:44 America/Sao_Paulo] PHP Warning:  Undefined variable $adb3 in /home3/maxlojax/smarters.maxloja.xyz/logo.php on line 55
+[14-Mar-2025 22:31:44 America/Sao_Paulo] PHP Fatal error:  Uncaught Error: Call to a member function exec() on null in /home3/maxlojax/smarters.maxloja.xyz/logo.php:55
+Stack trace:
+#0 {main}
+  thrown in /home3/maxlojax/smarters.maxloja.xyz/logo.php on line 55
+[14-Mar-2025 22:31:44 America/Sao_Paulo] PHP Warning:  Undefined variable $adb3 in /home3/maxlojax/smarters.maxloja.xyz/logo.php on line 55
+[14-Mar-2025 22:31:44 America/Sao_Paulo] PHP Fatal error:  Uncaught Error: Call to a member function exec() on null in /home3/maxlojax/smarters.maxloja.xyz/logo.php:55
+Stack trace:
+#0 {main}
+  thrown in /home3/maxlojax/smarters.maxloja.xyz/logo.php on line 55
+[14-Mar-2025 23:39:20 America/Sao_Paulo] PHP Warning:  session_regenerate_id(): Session ID cannot be regenerated after headers have already been sent in /home3/maxlojax/smarters.maxloja.xyz/user.php on line 12
+[16-Mar-2025 14:07:58 America/Sao_Paulo] PHP Warning:  session_regenerate_id(): Cannot regenerate session id - headers already sent in /home/pain0133/clientesalan.painelmaster.lol/user.php on line 12

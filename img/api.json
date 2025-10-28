@@ -1,0 +1,12 @@
+{
+    "msg": "success",
+    "code": 0,
+    "data": [
+        {
+            "logo": "logo.png",
+            "name": "Smarters PRO Midia Digitalvs",
+            "background": "bg.jpg",
+            "ads": "banner.jpg"
+        }
+    ]
+}
