@@ -2,6 +2,7 @@
 include ('APIkey.php');
 include(__DIR__ . '/../includes/functions.php');
 include(__DIR__ . '/../includes/http.php');
+<<<<<<< HEAD
 global $db;
 
 const THESPORTSDB_LANGUAGE_SUFFIX = [
@@ -89,6 +90,19 @@ if (isset($_GET['id'])) {
     if ($language !== '') {
         $url .= '&l=' . urlencode($language);
     }
+=======
+global $db; 
+
+$apie_key = getApiKey();
+if (isset($_GET['id'])) {
+    // Sanitize the 'id' parameter
+    $id = htmlspecialchars($_GET['id']);
+    
+    
+    
+    // Build the API URL
+    $url = "https://www.thesportsdb.com/api/v1/json/$apie_key/lookuptv.php?id=$id";
+>>>>>>> revisado2810
 
     // Debug: Show the URL for troubleshooting
     error_log("Fetching data from URL: $url");
@@ -108,9 +122,12 @@ if (isset($_GET['id'])) {
         if (json_last_error() === JSON_ERROR_NONE) {
             if (isset($data['tvevent']) && !empty($data['tvevent'])) {
                 foreach ($data['tvevent'] as &$event) {
+<<<<<<< HEAD
                     if ($language !== '') {
                         $event = localize_tvevent($event, $language);
                     }
+=======
+>>>>>>> revisado2810
                     $event['strThumb'] = normalize_image_url($event['strThumb'] ?? '') ?? '/img/logo.png';
                     $event['strPoster'] = normalize_image_url($event['strPoster'] ?? '') ?? $event['strThumb'];
                 }

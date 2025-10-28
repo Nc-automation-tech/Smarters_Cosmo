@@ -173,7 +173,6 @@ $tables = [
 createTables($tables, $dbPath);
 
 ensureEpisodeEnhancements($dbPath);
-
 class SQLiteWrapper {
 	private $db;
 
@@ -329,7 +328,6 @@ function ensureEpisodeEnhancements($dbLoc)
 
         $db->close();
 }
-
 
 class Encryption {
 

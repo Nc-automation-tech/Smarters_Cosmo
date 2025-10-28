@@ -67,6 +67,7 @@ function normalize_image_url(?string $url): ?string
 
     return null;
 }
+<<<<<<< HEAD
 
 function http_build_absolute_url(string $baseUrl, string $location): ?string
 {
@@ -132,3 +133,5 @@ function http_build_absolute_url(string $baseUrl, string $location): ?string
         $fragment
     );
 }
+=======
+>>>>>>> revisado2810

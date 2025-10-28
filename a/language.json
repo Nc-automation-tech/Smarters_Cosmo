@@ -1,5 +1,6 @@
 [
   {
+<<<<<<< HEAD
     "code": "ar",
     "name": "Arabic",
     "words": {
@@ -419,6 +420,10 @@
   {
     "code": "br",
     "name": "Brasil",
+=======
+    "code": "pt",
+    "name": "Português",
+>>>>>>> revisado2810
     "words": {
       "str_update_playlist": "Atualizar lista de reprodução",
       "str_edit_playlist": "Editar lista de reprodução",
@@ -439,7 +444,11 @@
       "fill_screen": "Preencher Tela",
       "fit_screen": "Ajustar tela",
       "playlist_expire_date": "Data de expiração da lista de reprodução",
+<<<<<<< HEAD
       "sub_remaining": "Sua assinatura está restante ",
+=======
+      "sub_remaining": "Sua assinatura está restante",
+>>>>>>> revisado2810
       "watch_trailer": "Assista o trailer",
       "put_m3u_link": "Por favor, coloque o url m3u.",
       "put_username": "Por favor, coloque o nome de usuário.",
@@ -452,6 +461,7 @@
       "cant_add_this_movie": "Você não pode adicionar este filme aos favoritos.",
       "playlist_is_not_working": "A lista de reprodução não está funcionando.",
       "find_movie": "Encontrar filme",
+<<<<<<< HEAD
       "date_added": "data adicionada",
       "exit_description": "Clique em Sim para sair do aplicativo. Clique em Não para cancelar.",
       "next_channel": "Próximo canal",
@@ -2257,6 +2267,38 @@
       "resume_to_watch": "Fortsæt for at se",
       "open_website": "Åbn hjemmesiden",
       "update_failed": "Opdatering fejlede."
+=======
+      "date_added": "Data adicionada",
+      "exit_description": "Clique em Sim para sair do aplicativo. Clique em Não para cancelar.",
+      "next_channel": "Próximo canal",
+      "previous_channel": "Canal anterior",
+      "home": "Início",
+      "portal_loaded_successfully": "O portal foi recarregado com sucesso.",
+      "playlist_is_loading": "A lista de reprodução está carregando novamente. Você precisa esperar alguns minutos.",
+      "settings": "Configurações",
+      "movies": "Filmes",
+      "live_tv": "TV ao vivo",
+      "series": "Séries",
+      "favorites": "Favoritos",
+      "search": "Pesquisar",
+      "logout": "Sair",
+      "yes": "Sim",
+      "no": "Não",
+      "cancel": "Cancelar",
+      "ok": "OK",
+      "error": "Erro",
+      "success": "Sucesso",
+      "loading": "Carregando...",
+      "please_wait": "Por favor, aguarde",
+      "no_data": "Sem dados disponíveis",
+      "retry": "Tentar novamente",
+      "update_available": "Atualização disponível",
+      "download": "Baixar",
+      "install": "Instalar",
+      "later": "Mais tarde",
+      "network_error": "Erro de rede",
+      "check_internet": "Verifique sua conexão com a internet"
+>>>>>>> revisado2810
     }
   },
   {
@@ -2282,7 +2324,11 @@
       "fill_screen": "Fill Screen",
       "fit_screen": "Fit Screen",
       "playlist_expire_date": "Playlist Expiry Date",
+<<<<<<< HEAD
       "sub_remaining": "Your subscription is remaining ",
+=======
+      "sub_remaining": "Your subscription is remaining",
+>>>>>>> revisado2810
       "watch_trailer": "Watch Trailer",
       "put_m3u_link": "Please put m3u url.",
       "put_username": "Please put username.",
@@ -2296,6 +2342,7 @@
       "to_add_manage": "To add/manage the playlists, use following values on website:",
       "activate_success": "Your device is activated successfully.",
       "via_website": "via website.",
+<<<<<<< HEAD
       "resume_plyaback_from_ast_position": "Resume playback from last position?",
       "playlist_is_not_working": "Playlist is not working.",
       "playlist_protected": "Playlist is protected.",
@@ -2462,6 +2509,144 @@
       "clear_series_header": "Select series names that you want to clear.",
       "open_website": "Open Website",
       "update_failed": "Update Failed."
+=======
+      "settings": "Settings",
+      "movies": "Movies",
+      "live_tv": "Live TV",
+      "series": "Series",
+      "favorites": "Favorites",
+      "search": "Search",
+      "logout": "Logout",
+      "yes": "Yes",
+      "no": "No",
+      "cancel": "Cancel",
+      "ok": "OK",
+      "error": "Error",
+      "success": "Success",
+      "loading": "Loading...",
+      "please_wait": "Please wait",
+      "no_data": "No data available",
+      "retry": "Retry",
+      "update_available": "Update available",
+      "download": "Download",
+      "install": "Install",
+      "later": "Later",
+      "network_error": "Network error",
+      "check_internet": "Check your internet connection"
+    }
+  },
+  {
+    "code": "es",
+    "name": "Español",
+    "words": {
+      "str_update_playlist": "Actualizar lista de reproducción",
+      "str_edit_playlist": "Editar lista de reproducción",
+      "str_more_episodes": "Más episodios",
+      "want_delete_playlist": "¿Desea eliminar la lista de reproducción seleccionada para su dirección Mac?",
+      "delete_playlist": "Eliminar lista de reproducción",
+      "to_continue": "Para continuar con la aplicación, por favor pague",
+      "no_playlist_description": "Aún no has subido tu lista de reproducción, puedes continuar con nuestro contenido de demostración o subir tu lista de reproducción en el siguiente sitio web.",
+      "channel_added_to_fav": "Este canal se agregó a Favoritos",
+      "channel_removed_from_fav": "Este canal se eliminó de Favoritos.",
+      "play_back_error_description": "Póngase en contacto con el proveedor del servidor para obtener más información.",
+      "playback_description": "Haga clic en SÍ para salir de la reproducción. Haga clic en NO para cancelar",
+      "stop_playback": "¿Detener reproducción?",
+      "str_continue": "Continuar",
+      "delete": "Eliminar",
+      "edit": "Editar",
+      "connect": "Conectar",
+      "settings": "Configuración",
+      "movies": "Películas",
+      "live_tv": "TV en vivo",
+      "series": "Series",
+      "favorites": "Favoritos",
+      "search": "Buscar",
+      "logout": "Cerrar sesión",
+      "yes": "Sí",
+      "no": "No",
+      "cancel": "Cancelar",
+      "ok": "OK",
+      "error": "Error",
+      "success": "Éxito",
+      "loading": "Cargando...",
+      "please_wait": "Por favor espere",
+      "no_data": "No hay datos disponibles",
+      "retry": "Reintentar",
+      "update_available": "Actualización disponible",
+      "download": "Descargar",
+      "install": "Instalar",
+      "later": "Más tarde",
+      "network_error": "Error de red",
+      "check_internet": "Verifique su conexión a internet"
+    }
+  },
+  {
+    "code": "fr",
+    "name": "Français",
+    "words": {
+      "str_update_playlist": "Mettre à jour la playlist",
+      "str_edit_playlist": "Modifier la playlist",
+      "str_more_episodes": "Plus d'épisodes",
+      "want_delete_playlist": "Voulez-vous supprimer la playlist sélectionnée pour votre adresse Mac?",
+      "delete_playlist": "Supprimer la playlist",
+      "settings": "Paramètres",
+      "movies": "Films",
+      "live_tv": "TV en direct",
+      "series": "Séries",
+      "favorites": "Favoris",
+      "search": "Rechercher",
+      "logout": "Déconnexion",
+      "yes": "Oui",
+      "no": "Non",
+      "cancel": "Annuler",
+      "ok": "OK",
+      "error": "Erreur",
+      "success": "Succès",
+      "loading": "Chargement...",
+      "please_wait": "Veuillez patienter",
+      "no_data": "Aucune donnée disponible",
+      "retry": "Réessayer",
+      "update_available": "Mise à jour disponible",
+      "download": "Télécharger",
+      "install": "Installer",
+      "later": "Plus tard",
+      "network_error": "Erreur réseau",
+      "check_internet": "Vérifiez votre connexion internet"
+    }
+  },
+  {
+    "code": "de",
+    "name": "Deutsch",
+    "words": {
+      "str_update_playlist": "Wiedergabeliste aktualisieren",
+      "str_edit_playlist": "Wiedergabeliste bearbeiten",
+      "str_more_episodes": "Weitere Episoden",
+      "want_delete_playlist": "Möchten Sie die ausgewählte Wiedergabeliste für Ihre Mac-Adresse löschen?",
+      "delete_playlist": "Wiedergabeliste löschen",
+      "settings": "Einstellungen",
+      "movies": "Filme",
+      "live_tv": "Live TV",
+      "series": "Serien",
+      "favorites": "Favoriten",
+      "search": "Suchen",
+      "logout": "Abmelden",
+      "yes": "Ja",
+      "no": "Nein",
+      "cancel": "Abbrechen",
+      "ok": "OK",
+      "error": "Fehler",
+      "success": "Erfolg",
+      "loading": "Wird geladen...",
+      "please_wait": "Bitte warten",
+      "no_data": "Keine Daten verfügbar",
+      "retry": "Wiederholen",
+      "update_available": "Update verfügbar",
+      "download": "Herunterladen",
+      "install": "Installieren",
+      "later": "Später",
+      "network_error": "Netzwerkfehler",
+      "check_internet": "Überprüfen Sie Ihre Internetverbindung"
+>>>>>>> revisado2810
     }
   },
   {
@@ -2471,6 +2656,7 @@
       "str_update_playlist": "Aggiorna playlist",
       "str_edit_playlist": "Modifica playlist",
       "str_more_episodes": "Altri episodi",
+<<<<<<< HEAD
       "want_delete_playlist": "Vuoi eliminare la playlist selezionata per il tuo indirizzo Mac?",
       "delete_playlist": "Elimina playlist",
       "to_continue": "Per continuare l'app, paga",
@@ -4791,6 +4977,31 @@
       "resume_to_watch": "Відновити перегляд",
       "open_website": "Відкрити веб-сайт",
       "update_failed": "Помилка оновлення."
+=======
+      "settings": "Impostazioni",
+      "movies": "Film",
+      "live_tv": "TV dal vivo",
+      "series": "Serie",
+      "favorites": "Preferiti",
+      "search": "Cerca",
+      "logout": "Esci",
+      "yes": "Sì",
+      "no": "No",
+      "cancel": "Annulla",
+      "ok": "OK",
+      "error": "Errore",
+      "success": "Successo",
+      "loading": "Caricamento...",
+      "please_wait": "Attendere prego",
+      "no_data": "Nessun dato disponibile",
+      "retry": "Riprova",
+      "update_available": "Aggiornamento disponibile",
+      "download": "Scarica",
+      "install": "Installa",
+      "later": "Più tardi",
+      "network_error": "Errore di rete",
+      "check_internet": "Controlla la tua connessione internet"
+>>>>>>> revisado2810
     }
   }
 ]

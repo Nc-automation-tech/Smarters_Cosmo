@@ -18,6 +18,7 @@ function sanitize_slug(?string $value): string
     return preg_replace('/[^a-z0-9_-]/', '-', $value);
 }
 
+<<<<<<< HEAD
 function decode_cast(?string $rawCast): array
 {
     if ($rawCast === null || trim($rawCast) === '') {
@@ -56,11 +57,16 @@ function normalize_episode(array $episode): array
         $thumbnailUrl = $posterUrl ?: '/img/logo.png';
     }
 
+=======
+function normalize_episode(array $episode): array
+{
+>>>>>>> revisado2810
     return [
         'episode_id' => $episode['episode_id'],
         'title' => $episode['title'],
         'stream_url' => $episode['stream_url'],
         'position' => (int) $episode['position'],
+<<<<<<< HEAD
         'thumbnail_url' => $thumbnailUrl,
         'poster_url' => $posterUrl,
         'cast' => decode_cast($episode['cast'] ?? null),
@@ -87,6 +93,12 @@ function determine_next_episode(array $episodes, ?string $currentEpisodeId): ?ar
     return $episodes[0];
 }
 
+=======
+        'thumbnail_url' => $episode['thumbnail_url'] ?: '/img/logo.png',
+    ];
+}
+
+>>>>>>> revisado2810
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 if ($method === 'GET') {
@@ -108,6 +120,10 @@ if ($method === 'GET') {
         $normalized = array_reverse($normalized);
     }
 
+<<<<<<< HEAD
+=======
+    $action = $_GET['action'] ?? 'list';
+>>>>>>> revisado2810
     $response = [
         'result' => 'success',
         'series' => [
@@ -119,8 +135,23 @@ if ($method === 'GET') {
         'episodes' => $normalized,
     ];
 
+<<<<<<< HEAD
     $nextEpisode = determine_next_episode($normalized, $_GET['current_episode_id'] ?? null);
     if ($nextEpisode !== null) {
+=======
+    if ($action === 'next') {
+        $currentId = $_GET['current_episode_id'] ?? '';
+        $nextEpisode = null;
+        foreach ($normalized as $index => $episode) {
+            if ($episode['episode_id'] === $currentId) {
+                $nextEpisode = $normalized[$index + 1] ?? null;
+                break;
+            }
+        }
+        if ($nextEpisode === null && !empty($normalized)) {
+            $nextEpisode = $normalized[0];
+        }
+>>>>>>> revisado2810
         $response['next_episode'] = $nextEpisode;
     }
 
@@ -183,6 +214,7 @@ switch ($action) {
         $streamUrl = trim($input['stream_url'] ?? '');
         $position = isset($input['position']) ? (int) $input['position'] : 0;
         $thumbnail = trim($input['thumbnail_url'] ?? '');
+<<<<<<< HEAD
         $posterUrl = trim($input['poster_url'] ?? '');
         $castInput = $input['cast'] ?? [];
 
@@ -203,6 +235,8 @@ switch ($action) {
                 respond(['result' => 'error', 'message' => 'Unable to encode cast information'], 500);
             }
         }
+=======
+>>>>>>> revisado2810
 
         if ($seriesSlug === '' || $episodeId === '' || $title === '' || $streamUrl === '') {
             respond(['result' => 'error', 'message' => 'series_slug, episode_id, title and stream_url are required'], 400);
@@ -220,8 +254,11 @@ switch ($action) {
             'stream_url' => $streamUrl,
             'position' => $position,
             'thumbnail_url' => $thumbnail,
+<<<<<<< HEAD
             'poster_url' => $posterUrl,
             'cast' => $castPayload,
+=======
+>>>>>>> revisado2810
         ];
 
         if ($existing) {
